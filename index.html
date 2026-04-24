@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدى الإسلام للمقاولات العامة</title>
+    <style>
+        :root {
+            --gold: #f4b400;
+            --blue: #97c8e0;
+            --dark: #07121c;
+            /* تأثير زجاجي أخف */
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0;
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+            background-color: var(--dark);
+            color: white;
+            overflow-x: hidden;
+            height: 100vh; /* تأكد من ملء الشاشة */
+        }
+
+        /* --- حل مشكلة اللوجو --- */
+        /* الخلفية الثابتة: اللوجو ظاهر كامل وبدون تكرار */
+        .main-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            /* التعتيم عشان الكلام يبان */
+            background: linear-gradient(rgba(7, 18, 28, 0.8), rgba(7, 18, 28, 0.8)), 
+                        url('back.jpeg') center/contain no-repeat;
+            z-index: -1;
+            background-attachment: fixed; /* الخلفية ثابتة والكلام بيتحرك */
+        }
+
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+
+        /* تأثيرات الانتقال بين الصفحات */
+        .page { display: none; animation: fadeIn 0.6s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        header { text-align: center; padding: 70px 0 50px 0; } /* تزويد الـ padding اللي فوق عشان اللوجو */
+        header h1 { font-size: 3.5rem; color: var(--blue); margin: 0; text-shadow: 2px 2px 15px rgba(0,0,0,0.5); }
+        header p { font-size: 1.2rem; color: var(--gold); letter-spacing: 2px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+        
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover { border-color: var(--gold); transform: translateY(-5px); background: rgba(255,255,255,0.1); }
+        .card img { width: 100%; border-radius: 15px; margin-bottom: 15px; object-fit: cover; height: 200px; }
+
+        .form-box {
+            background: rgba(0,0,0,0.5);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--blue);
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        input, select, textarea {
+            width: 100%; padding: 15px; margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(151, 200, 224, 0.2);
+            color: white; border-radius: 10px; box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: white; transform: scale(1.02); }
+        .back-link { display: block; text-align: center; margin-top: 20px; color: var(--blue); cursor: pointer; text-decoration: underline; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+<div class="main-bg"></div>
+
+<div class="container">
+
+    <div id="home" class="page" style="display: block;">
+        <header>
+            <h1>هدى الإسلام للمقاولات</h1>
+            <p>نبني المستقبل بأيادي مصرية</p>
+        </header>
+
+        <div class="grid">
+            <div class="card" onclick="show('jobs')" style="cursor: pointer;">
+                <h2 style="color: var(--gold);">التوظيف</h2>
+                <p>انضم لفريق عملنا في أكبر المشاريع القومية</p>
+            </div>
+            <div class="card" onclick="show('projects')" style="cursor: pointer;">
+                <h2 style="color: var(--gold);">إنجازاتنا</h2>
+                <p>شاهد أحدث الطرق والبنية التحتية التي نفذناها</p>
+            </div>
+            <div class="card" onclick="adminLogin()" style="cursor: pointer;">
+                <h2 style="color: var(--blue);">لوحة الإدارة</h2>
+                <p>خاص بمدير الموقع للتحكم في البيانات والمشاريع</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="jobs" class="page">
+        <h2 style="text-align: center; color: var(--gold);">طلب انضمام للشركة</h2>
+        <div class="form-box">
+            <form id="applyForm">
+                <input type="text" name="name" placeholder="الاسم الكامل" required>
+                <select name="job">
+                    <option value="مهندس">مهندس مدني / طرق</option>
+                    <option value="فني">فني مساحة</option>
+                    <option value="سائق">سائق معدات ثقيلة</option>
+                    <option value="عامل">عامل فني</option>
+                </select>
+                <input type="tel" name="mobile" placeholder="رقم الموبايل (واتساب)" required>
+                <textarea name="experience" placeholder="اذكر خبراتك السابقة باختصار" rows="4"></textarea>
+                <button type="submit" class="btn">إرسال الطلب الآن</button>
+            </form>
+        </div>
+        <span class="back-link" onclick="show('home')">← العودة للرئيسية</span>
+    </div>
+
+    <div id="projects" class="page">
+        <h2 style="text-align: center; color: var(--gold);">سجل الإنجازات</h2>
+        <div id="projectsContainer" class="grid">
+            
+        </div>
+        <span class="back-link" onclick="show('home')">← العودة للرئيسية</span>
+    </div>
+
+    <div id="admin" class="page">
+        <h2 style="text-align: center; color: var(--blue);">لوحة التحكم الرئيسية</h2>
+        <div class="form-box">
+            <h3 style="color: var(--gold);">إضافة مشروع جديد للموقع</h3>
+            <input type="text" id="pTitle" placeholder="اسم المشروع">
+            <textarea id="pDesc" placeholder="وصف المشروع"></textarea>
+            <label style="display:block; margin-bottom:10px;">اختر صورة المشروع:</label>
+            <input type="file" id="pImage" accept="image/*">
+            <button class="btn" onclick="addNewProject()">تحديث الموقع فوراً</button>
+        </div>
+        <div class="form-box" style="text-align: center;">
+            <h3>إدارة بيانات التوظيف</h3>
+            <p>يمكنك متابعة المتقدمين عبر الرابط التالي:</p>
+            <button class="btn" style="background: #28a745; color: white;" onclick="window.open('https://docs.google.com/spreadsheets/')">فتح ملف المتقدمين (Excel)</button>
+        </div>
+        <span class="back-link" onclick="show('home')">تسجيل خروج</span>
+    </div>
+
+</div>
+
+<script>
+    // --- الربط مع Google Sheets (التوظيف) ---
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbz5nfHYOqqdyUNTU1Pt_wib9E1WBNLgjrd-0ZDalgLadh31N13b4eEQ50koaugNQLrW/exec';
+
+    function show(id) {
+        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        window.scrollTo(0,0);
+    }
+
+    // إرسال طلب التوظيف للشيت بطريقة صحيحة وبدون أخطاء CORS
+    document.getElementById('applyForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button');
+        btn.disabled = true;
+        btn.innerText = 'جاري الإرسال...';
+        
+        fetch(scriptURL, { 
+            method: 'POST', 
+            mode: 'no-cors', // دي أهم إضافة عشان الرسالة اللي ظهرتلك تختفي
+            body: new FormData(e.target) 
+        })
+        .then(() => {
+            alert('تم استلام طلبك بنجاح !');
+            e.target.reset();
+            show('home');
+        })
+        .catch(err => {
+            console.error('Error!', err.message);
+            alert('حدث خطأ في الاتصال، تأكد من الرابط');
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerText = 'إرسال الطلب الآن';
+        });
+    });
+
+    // دخول الإدارة (محمية بباسورد بسيط)
+    function adminLogin() {
+        const pass = prompt("برجاء إدخال كود المدير:");
+        if (pass === "123") { // يمكنك تغيير الباسورد من هنا
+            show('admin');
+        } else {
+            alert("كود خاطئ!");
+        }
+    }
+
+    // إضافة مشروع جديد (رفع صورة ووصف) - بتحديث فوري في الصفحة
+    function addNewProject() {
+        const title = document.getElementById('pTitle').value;
+        const desc = document.getElementById('pDesc').value;
+        const imageFile = document.getElementById('pImage').files[0];
+        
+        if(title && desc && imageFile) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const container = document.getElementById('projectsContainer');
+                const newCard = `
+                    <div class="card">
+                        <img src="${e.target.result}" alt="Project Image">
+                        <h3>${title}</h3>
+                        <p>${desc}</p>
+                    </div>`;
+                container.innerHTML = newCard + container.innerHTML;
+                alert('تم إضافة المشروع بنجاح لصفحة الإنجازات!');
+                show('projects');
+                // مسح البيانات بعد الإضافة
+                document.getElementById('pTitle').value = '';
+                document.getElementById('pDesc').value = '';
+                document.getElementById('pImage').value = '';
+            };
+            reader.readAsDataURL(imageFile);
+        } else {
+            alert('من فضلك املأ جميع بيانات المشروع واختر الصورة');
+        }
+    }
+</script>
+
+</body>
+</html>
